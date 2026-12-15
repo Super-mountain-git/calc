@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="계산기">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<title>계산기</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 위장 화면: 진짜로 동작하는 계산기 -->
+<section id="calc">
+  <div id="disp">0</div>
+  <div id="keys">
+    <button class="fn" data-k="AC">AC</button>
+    <button class="fn" data-k="±">±</button>
+    <button class="fn" data-k="%">%</button>
+    <button class="op" data-k="÷">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button class="op" data-k="×">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button class="op" data-k="−">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button class="op" data-k="+">+</button>
+    <button class="zero" data-k="0">0</button>
+    <button data-k=".">.</button>
+    <button class="op" data-k="=">=</button>
+  </div>
+</section>
+
+<!-- 보관함 -->
+<section id="vault" hidden>
+  <header>
+    <button id="lockBtn" class="txt">잠금</button>
+    <h1 id="title">모음</h1>
+    <button id="setBtn" class="txt">설정</button>
+  </header>
+  <nav id="chips"></nav>
+  <main id="grid"></main>
+  <p id="empty" hidden></p>
+  <footer>
+    <button id="tabAll" class="tab on">사진</button>
+    <button id="addBtn" class="add">＋</button>
+    <button id="tabTrash" class="tab">휴지통</button>
+  </footer>
+</section>
+
+<!-- 크게 보기 -->
+<div id="viewer" hidden>
+  <div class="vtop">
+    <button id="vClose" class="txt">닫기</button>
+    <span id="vInfo"></span>
+    <span></span>
+  </div>
+  <div id="vStage"><img id="vImg" alt=""></div>
+  <p id="vNote"></p>
+  <div class="vbar">
+    <button id="vMemo">메모</button>
+    <button id="vAlbum">앨범</button>
+    <button id="vSave">저장</button>
+    <button id="vTrash">휴지통</button>
+  </div>
+</div>
+
+<div id="sheet" hidden></div>
+<div id="toast" hidden></div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
